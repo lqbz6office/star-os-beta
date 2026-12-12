@@ -1,3 +1,15 @@
+## 3.3.0-beta.7 (versionCode 52) · 修转场常量
+
+**动画"变回原版"的根因:我把 `TRANSIT_TASK_OPEN` 写成了 7。**
+8.1 里 7 是 `TRANSIT_ACTIVITY_CLOSE`,8 才是 `TASK_OPEN` —— 于是既漏掉了
+最常用的打开转场,又会去动关闭转场。
+
+- 常量改为 6 / 8 / 10(ACTIVITY_OPEN / TASK_OPEN / TASK_TO_FRONT)
+- 命中时写 logcat:`StarOS-Anim 命中 transit=… enter=… apply=…`(前 20 次)
+- 查:`su -c 'logcat -d -s StarOS-Anim'`
+
+桌面仍内置 14.6.55。
+
 ## 3.3.0-beta.6 (versionCode 51) · 内置新桌面 14.6.55
 
 **桌面换成 Z12 桌面 14.6.55**（`com.xtc.i3launcher` 946550，67MB，随模块走）。
