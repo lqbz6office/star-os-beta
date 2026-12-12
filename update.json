@@ -1,7 +1,7 @@
 {
-  "version": "3.3.0-beta.8",
-  "versionCode": 53,
-  "zipUrl": "https://staros.lqbz.dpdns.org/rel/lqbz6office/star-os-beta/v3.3.0-beta.8/zz_star_os-3.3.0-beta.8-online.zip",
+  "version": "3.3.0-beta.9",
+  "versionCode": 54,
+  "zipUrl": "https://staros.lqbz.dpdns.org/rel/lqbz6office/star-os-beta/v3.3.0-beta.9/zz_star_os-3.3.0-beta.9-online.zip",
   "changelog": "https://staros.lqbz.dpdns.org/gh/lqbz6office/star-os-beta/main/changelog.md",
   "channel": "beta"
 }
