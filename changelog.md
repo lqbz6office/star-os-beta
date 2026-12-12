@@ -1,3 +1,14 @@
+## 3.3.0-beta.4 (versionCode 49) · 动画诊断
+
+**测试反馈"没有动画,点完 0.5 秒直接进去了"** —— 这版专门加诊断，一次定位：
+
+- 开机时检查 `window_animation_scale` / `transition_animation_scale`，
+  为 **0** 就改回 1（缩放为 0 时任何转场都不会播）
+- 扩展页「应用打开动画」卡新增 **诊断** 按钮：显示
+  框架类型 / 两个缩放值 / LSPosed 里模块是否 enabled / 作用域列表 /
+  `modules.log` 里 `StarOS-Anim` 最后三行
+- 结果同时写到 `/sdcard/StarOS/xp/anim_diag.txt`，方便整段发回来
+
 ## 3.3.0-beta.3 (versionCode 48) · 缩放展开动画 + 自激活 XP
 
 **动画换成"卡片展开"那种。** 按用户提供的录屏逐帧量出来：卡片从 0.88 倍展开到全屏，
