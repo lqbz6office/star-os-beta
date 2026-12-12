@@ -1,3 +1,11 @@
+## 3.3.0-beta.9 (versionCode 54) · 压制窗口动画样式
+
+"还是右侧平面滑入"说明真正在播的是应用自带的 `windowAnimations` 样式,
+它优先于我们塞进 `lp.animation` 的那个。
+
+- 替换 animation 时顺手把 `lp.windowAnimations` 置 0
+- apply 分支多打一行:`apply transit=… windowAnimations=…`
+
 ## 3.3.0-beta.8 (versionCode 53) · 任务级动画
 
 上一版动画生效了,但显示的是系统默认"从右侧平面滑入"—— 说明只改到了窗口层,
