@@ -1,3 +1,12 @@
+## 3.3.0-beta.8 (versionCode 53) · 任务级动画
+
+上一版动画生效了,但显示的是系统默认"从右侧平面滑入"—— 说明只改到了窗口层,
+任务层的 `AppWindowAnimator.setAnimation` 把动画盖回去了。
+
+- 新增钩 `com.android.server.wm.AppWindowAnimator#setAnimation`,
+  在「进入 + 打开类转场」(6/8/10)时把它换成缩放展开那套
+- logcat 会多打一行 `任务动画替换 transit=…`
+
 ## 3.3.0-beta.7 (versionCode 52) · 修转场常量
 
 **动画"变回原版"的根因:我把 `TRANSIT_TASK_OPEN` 写成了 7。**
