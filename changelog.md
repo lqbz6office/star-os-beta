@@ -1,3 +1,24 @@
+## 3.3.0-beta.1 (versionCode 46) · 应用打开动画
+
+**换掉系统默认的「打开应用」动画。** 参数取自 QZ 桌面的 `task_open_enter`：
+
+- 淡入 0 → 1，167ms，decelerate_quart
+- 上移 1.1% → 0，417ms，decelerate_quint
+- 只作用于「进入」方向的打开类转场，其它转场保持原样
+
+实现方式：内置「星桥 XP」钩 system_server 的 `AppTransition`，**不改 framework-res**，
+可随时关掉，不存在改坏资源包开不了机的问题。
+
+### 怎么启用（重要）
+
+刷入后要在 LSPosed 里给「星桥 XP」勾上作用域 **系统框架**，然后重启一次。
+只勾微聊的话动画不会生效（钩子在 system_server 里）。
+
+### 不生效怎么查
+
+LSPosed 日志里搜 `StarOS-Anim`：正常会打「已安装，钩子数 N」；
+如果打「AppTransition 不存在」，说明这个 ROM 的类名不同，把日志发我。
+
 # Star OS Beta 更新日志
 
 > 内测通道。正式版日志在 star-os-assets 仓库的 changelog.md。
