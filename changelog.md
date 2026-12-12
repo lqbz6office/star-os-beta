@@ -1,3 +1,17 @@
+## 3.3.0-beta.11 (versionCode 56) · 注入自查
+
+**EdXposed 的开关不在管理器 UI 里,而在 conf 文件里,且系统应用常被漏写。**
+这版安装时会把本模块补进 `conf/enabled_modules.list` 与 `conf/modules.list`。
+
+**新增一行注入日志**,每进程一条:
+
+```
+StarOS-XP 注入包=android 进程=system_server …
+```
+
+排查顺序:如果这行里没有 `android`,说明框架没把模块加载进系统框架,
+再多钩子改动都是空的。
+
 ## 3.3.0-beta.10 (versionCode 55) · 桌面回到 14.6.00
 
 - 撤掉内置的 14.6.55，桌面恢复用资源包里的 **14.6.00**
