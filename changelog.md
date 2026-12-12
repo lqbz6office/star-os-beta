@@ -1,3 +1,26 @@
+## 3.3.0-beta.12 (versionCode 57) · 全局应用打开动画
+
+**彻底不走 Xposed 了** —— 按参考模块（全局iOS动画）的方式，直接把编译好的
+`res/anim/*.xml` 追加进 `framework-res.apk`，再用 Magisk 挂载替换。
+
+替换的 7 个资源（BBK 这套 ROM 真正在用的是 `bbk_*`）：
+
+```
+activity_open_enter / exit
+bbk_activity_open_enter / exit
+task_open_enter / exit
+bbk_task_open_exit
+```
+
+动画：淡入 0→1 120ms + 缩放 0.88→1 200ms（decelerate），退出 1→0.94 160ms。
+**所有应用、所有设备生效，不依赖 XP 框架。**
+
+### 安全网
+
+- 自检里加了 framework-res 体积校验（<3MB 不挂载）
+- 原有「连续 3 次开机未成功 → 自动禁用模块」仍然有效
+- 原文件在 /system 里没动，卸载模块即恢复
+
 ## 3.3.0-beta.11 (versionCode 56) · 注入自查
 
 **EdXposed 的开关不在管理器 UI 里,而在 conf 文件里,且系统应用常被漏写。**
