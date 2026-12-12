@@ -1,3 +1,12 @@
+## 3.3.0-beta.5 (versionCode 50) · 修 scale=0 + EdXposed 诊断
+
+**诊断结果:window_animation_scale = 0** —— 系统把转场关着，钩子再对也看不见。
+
+- 开机时把三个缩放值里的 0 改回 1，并写 `/data/adb/star_os/anim_fix.log` 记录前后值
+- 开机 45 秒后再补一次（部分系统会把值写回去）
+- 扩展页新增 **修正动画缩放**：立刻生效，不用重启
+- 诊断新增 EdXposed 线索：管理器 shared_prefs 列表、enabled_modules.xml、/data/adb/edxp 目录
+
 ## 3.3.0-beta.4 (versionCode 49) · 动画诊断
 
 **测试反馈"没有动画,点完 0.5 秒直接进去了"** —— 这版专门加诊断，一次定位：
