@@ -1,3 +1,15 @@
+## 3.3.0-beta.13 (versionCode 59)
+
+### 主题店
+- **原子投放**：主题包先拷到临时目录、校验 `config.json` 再整体换上去，失败回滚；表盘 `.cl` 与三张预览图也先 `.tmp` 后 `mv`
+- **本地主题安装**：入口改名「本地主题安装(.star / .nature)」，`/sdcard/StarOS/face/` 支持 `.star` / `.sosp` / `.nature` / `.zip`
+- **兼容 Nature 主题包**：`.nature`（7z）自动解包；含 `pack/` 按我们的包处理，Nature 版式入库 `nature/<名>`，可 `nature apply / restore`（重启生效，先备份）
+- **软刷新**：投放后除 dialstore 广播外，再 `setprop persist.sys.themeversion 0`，让系统主题服务重新扫描
+
+### 其它
+- 模块 `tools/7za`（解 `.nature` 用）
+- `XpInit` 的 XP 接口 import 修正为 `callbacks.XC_LoadPackage`
+
 ## 3.3.0-beta.12 (versionCode 57) · 全局应用打开动画
 
 **彻底不走 Xposed 了** —— 按参考模块（全局iOS动画）的方式，直接把编译好的
