@@ -1,3 +1,11 @@
+## 3.3.0-beta.14 (versionCode 60)
+
+### 远程激活权益（按设备码，不走激活码）
+- 星云后台新增「远程激活权益」：设备码 + 等级（Pro / Pro+ / 终身）+ 到期日 → 下发 `cmd=activate` 到 `star-os-inbox/cmd/<sha256(设备码)[:16]>.json`
+- 手表「小优化」远程指令轮询收到 `activate` 后弹窗确认 → 同意即写入本地授权（`staros_pro` + `pro.conf`，`cdk` 记 `REMOTE<id>`，`remote=1`）
+- 远程授权**跳过公开索引台账复核**（实验室横幅显示"管理员远程授权 · 有效期至 …"），到期由模块按 `expiry` 自动归零
+- **激活码（CDK）路径原样保留**，两套并存
+
 ## 3.3.0-beta.13 (versionCode 59)
 
 ### 主题店
