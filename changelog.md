@@ -1,3 +1,12 @@
+## 4.0.0-beta.3 (versionCode 63)
+
+### 配套应用改为「刷入时安装」，不再等开机
+- AI识屏 → 天才助手 → xws → 数据中心 → SystemPlus(4100/5100) 在 Magisk 应用里刷入模块时由 `customize.sh` 直接 `pm install`
+- 签名冲突时自动覆盖进模块 `system` 对应路径（重启生效）
+- 只有 Recovery/ATB 没有 pm、或刷入期部分失败（无 `payload_installed_400` 标记）时才开机兜底
+- 手表桌面仍在开机后最后安装并设为默认 HOME；设置 APK 仍是刷入时先装、开机补装
+- 资源包未变，沿用 beta.2 的 `star_os_assets-4.0.0-beta.2.zip`（sha256 `f5bf6986…`）
+
 ## 4.0.0-beta.2 (versionCode 62)
 
 ### 设置闪退修复 + Star 定制设置（自己改，不是照搬 Nature）
