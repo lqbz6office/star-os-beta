@@ -1,7 +1,7 @@
 {
-  "version": "4.0.0-beta.1",
-  "versionCode": 61,
-  "zipUrl": "https://staros.lqbz.dpdns.org/rel/lqbz6office/star-os-beta/v4.0.0-beta.1/zz_star_os-4.0.0-beta.1-online.zip",
+  "version": "4.0.0-beta.2",
+  "versionCode": 62,
+  "zipUrl": "https://staros.lqbz.dpdns.org/rel/lqbz6office/star-os-beta/v4.0.0-beta.2/zz_star_os-4.0.0-beta.2-online.zip",
   "changelog": "https://staros.lqbz.dpdns.org/gh/lqbz6office/star-os-beta/main/changelog.md",
   "channel": "beta"
 }
