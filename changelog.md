@@ -1,3 +1,23 @@
+## 4.0.0-beta.2 (versionCode 62)
+
+### 设置闪退修复 + Star 定制设置（自己改，不是照搬 Nature）
+- 以原版 `settings.apk.1` 为底重新改：**保留原厂平台签名块、不再重签**（上次闪退的根因就是用 Star 证书重签，丢了平台证书 + 私有 API 权限）
+- 关于页「CaremeOS」→「Star OS」；版本号改读 Star 专属属性 `ro.staros.version.display=Star OS 4.0.0`，静态版本串改 `StarOS 4.0.0`；不加 Nature 的「自然版本 / ADB / 自检」行
+- 移除 `persist.natureos.version`；设置安装失败时自动把 Star 设置覆盖进模块 `system` 对应路径（重启生效、可逆）
+
+### 预置应用更新（先配套，后桌面）
+- 天才助手 **1.9.50**（`com.xtc.vassistant`，替换旧侧边栏 1.8.50）
+- 手表桌面 **14.6.00 Ver8**（`com.xtc.i3launcher`，替换 Ver7.3）
+- 新增小天才服务 **xws 11.3.16**（`com.xtc.xws`）
+- 新增数据中心 **13.1.03**（`com.xtc.datacenter`）
+- SystemPlus **3.1**：4100 / 5100 分版（`model.conf` 的 `MODEL=w5` 选 5100，默认 4100）
+- 负载完成标记改为 `payload_done_400`，覆盖升级后会自动重装新一批应用
+
+### 下载镜像提速（解决原镜像太慢）
+- 资源包主地址改为自建边缘网关 `staros.lqbz.dpdns.org/rel/...`（CF 缓存 + Range 续传），备用域 `xgj236.dev`，GitHub 代理只作兜底
+- App 更新清单/公告优先走自建网关，jsDelivr / gh-proxy / ghfast 依次降级
+- APK 下载链接增加 `xgj236.dev` 与 GitHub Release 直连兜底
+
 ## 4.0.0-beta.1 (versionCode 61)
 
 ### 液态玻璃 UI 重做
